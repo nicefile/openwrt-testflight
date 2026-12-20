@@ -131,10 +131,14 @@ case "$board" in
 		[ "$PHYNBR" = "1" ] && macaddr_setbit_la $(macaddr_add $addr 1) > /sys${DEVPATH}/macaddress
 		;;
 	dlink,aquila-pro-ai-m30-a1|\
-	dlink,aquila-pro-ai-m30-a1-ubootmod|\
+	dlink,aquila-pro-ai-m30-a1-ubootmod)
+		addr=$(cat /sys/class/net/internet/address)
+		[ "$PHYNBR" = "0" ] && macaddr_add $addr 2 > /sys${DEVPATH}/macaddress
+		[ "$PHYNBR" = "1" ] && macaddr_add $addr 5 > /sys${DEVPATH}/macaddress
+		;;
 	dlink,aquila-pro-ai-m60-a1|\
 	dlink,aquila-pro-ai-m60-a1-ubootmod)
-		addr=$(cat /sys/class/net/internet/address)
+		addr=$(cat /sys/class/net/eth1/address)
 		[ "$PHYNBR" = "0" ] && macaddr_add $addr 2 > /sys${DEVPATH}/macaddress
 		[ "$PHYNBR" = "1" ] && macaddr_add $addr 5 > /sys${DEVPATH}/macaddress
 		;;
